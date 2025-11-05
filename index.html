@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>index</title>
+
+  <!-- Google Font: Open Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for search icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css" />
+  <style>
+ .open-btn {
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 6px;
+  margin-top: 100px;
+}
+
+/* Overlay Background */
+.overlay-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Flex Container */
+.modal-flex {
+  display: flex;
+  width: 80%;
+  max-width: 900px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* Left Modal Box */
+.modal-box {
+  flex: 1;
+  padding: 40px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.modal-box h2 {
+  text-align: center;
+  color: #ff3b00;
+  margin-bottom: 20px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 2px solid #000;
+  background: #F31B03;
+  color: #fff;
+}
+
+.login-btn {
+  background-color: #ff3b00;
+  border: none;
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background-color: #e93300;
+}
+
+/* Divider */
+.divider {
+  text-align: center;
+  margin: 15px 0;
+  font-weight: bold;
+}
+
+/* Social Icons */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-size: 18px;
+}
+
+.google { background: #DB4437; }
+.facebook { background: #3b5998; }
+.instagram { background: #E1306C; }
+.twitter { background: #1DA1F2; }
+
+.create-link {
+  color: #ff3b00;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Close Button */
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Right Image */
+.image-box {
+  flex: 1;
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-flex {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .image-box {
+    height: 200px;
+  }
+
+  .modal-box {
+    padding: 25px;
+  }
+}
+
+/* General Layout */
+.overlay-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: rgba(0,0,0,0.6);
+}
+
+.modal-flex {
+  display: flex;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 900px;
+  width: 90%;
+}
+
+.modal-box {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.image-box {
+  flex: 1;
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Input Fields */
+.input-field {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 2px solid #000;
+  border-radius: 6px;
+  background-color: #fff;
+}
+
+.login-btn {
+  background-color: #ff3b00;
+  color: white;
+  padding: 12px;
+  border: none;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  background-color: #e33200;
+}
+
+/* 🔴 Success Popup */
+.success-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background-color: #ff0000;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  display: none;
+  z-index: 9999;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.success-popup.show {
+  display: block;
+  animation: popupIn 0.4s ease forwards;
+}
+
+@keyframes popupIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-flex {
+    flex-direction: column;
+  }
+  .image-box {
+    display: none;
+  }
+}
+/* Hidden by default */
+#signupOverlay {
+  display: none;
+}
+* Common Overlay Style */
+.overlay-container,
+.signup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Hidden by default */
+#signupOverlay {
+  display: none;
+}
+
+.modal-flex {
+  display: flex;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 900px;
+  width: 90%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-box {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.image-box {
+  flex: 1;
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Input Fields */
+.input-field {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 2px solid #000;
+  border-radius: 6px;
+  background-color: #fff;
+  font-size: 15px;
+}
+
+.login-btn {
+  background-color: #F31B03;
+  color: white;
+  padding: 12px;
+  border: none;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  background-color: #d81702;
+}
+
+/* Success Popup */
+.success-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background-color: #ff0000;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  display: none;
+  z-index: 2000;
+}
+
+.success-popup.show {
+  display: block;
+  animation: popupIn 0.4s ease forwards;
+}
+
+@keyframes popupIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-flex {
+    flex-direction: column;
+    width: 95%;
+  }
+
+  .image-box {
+    display: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="logo-section">
+        <img src="image/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="Logo">
+         <span class="brand">Wanderwise</span>
+  </div>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search Destinations">
+        <a href="destination.html">
+        <button><i class="fas fa-search"></i></button></a>
+      </div>
+
+      <button class="open-btn" id="openModalBtn">Register</button>
+    </div>
+ </form>
+
+<!-- Main Login Modal -->
+<div class="overlay-container" id="overlayContainer" style="display: none;">
+  <div class="modal-flex">
+    <!-- Left: Login Form -->
+    <div class="modal-box">
+      <span class="close" id="closeBtn">&times;</span>
+      <h2>Login</h2>
+
+      <input type="email" id="email" placeholder="Enter your e-mail" class="input-field" />
+      <input type="password" id="password" placeholder="Password" class="input-field" />
+
+      <button class="login-btn" id="loginBtn">Login</button>
+      <p class="forgot">Forget your password?</p>
+
+      <div class="divider"><span>Or</span></div>
+
+      <p class="signup-text">
+        Don’t have an account?
+        <a href="#" class="create-link" id="openSignup">Create New Account</a>
+      </p>
+    </div>
+
+
+    <!-- Right: Image -->
+    <div class="image-box">
+      <img src="image/unsplash_JYrqpXSnEZk.png" alt="Login Image">
+    </div>
+  </div>
+</div>
+
+<!-- Signup Modal -->
+<div class="signup-overlay" id="signupOverlay" style="display: none;">
+  <div class="modal-flex">
+    <!-- Left: Image -->
+    <div class="image-box">
+      <img src="image/Frame 535.png" alt="Signup Image">
+    </div>
+
+    <!-- Right: Signup Form -->
+      <!-- Right: Signup Form -->
+    <div class="modal-box">
+      <span class="close" id="closeSignup">&times;</span>
+      <h2>Sign Up</h2>
+
+      <input type="text" id="fullname" placeholder="Full Name" class="input-field" />
+      <input type="email" id="signupEmail" placeholder="Email" class="input-field" />
+      <input type="password" id="signupPassword" placeholder="Password" class="input-field" />
+
+      <button class="login-btn" id="signupBtn">Sign Up</button>
+
+      <p class="signup-text">
+        Already have an account?
+        <a href="#" class="login-link" id="backToLogin">Login</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 🔴 Success Popups -->
+<div id="successPopup" class="success-popup"><p>Login Successful!</p></div>
+<div id="signupSuccessPopup" class="success-popup"><p>Signup Successful!</p></div>
+
+<script>
+  const openModalBtn = document.getElementById('openModalBtn');
+  const overlayContainer = document.getElementById('overlayContainer');
+  const closeBtn = document.getElementById('closeBtn');
+
+  const loginBtn = document.getElementById('loginBtn');
+  const successPopup = document.getElementById('successPopup');
+
+  const signupBtn = document.getElementById('signupBtn');
+  const signupPopup = document.getElementById('signupSuccessPopup');
+
+  const openSignup = document.getElementById('openSignup');
+  const signupOverlay = document.getElementById('signupOverlay');
+  const closeSignup = document.getElementById('closeSignup');
+  const backToLogin = document.getElementById('backToLogin');
+
+  // ✅ Open Login Modal on Register Button Click
+  openModalBtn.addEventListener('click', () => {
+    overlayContainer.style.display = "flex";
+  });
+
+  // ✅ Close Login Modal
+  closeBtn.addEventListener('click', () => {
+    overlayContainer.style.display = "none";
+  });
+
+  // ✅ Open Signup Modal
+  openSignup.addEventListener('click', (e) => {
+    e.preventDefault();
+    overlayContainer.style.display = "none";
+    signupOverlay.style.display = "flex";
+  });
+
+  // ✅ Close Signup Modal
+  closeSignup.addEventListener('click', () => {
+    signupOverlay.style.display = "none";
+  });
+
+  // ✅ Back to Login Modal
+  backToLogin.addEventListener('click', (e) => {
+    e.preventDefault();
+    signupOverlay.style.display = "none";
+    overlayContainer.style.display = "flex";
+  });
+
+  // ✅ Login Success
+  loginBtn.addEventListener('click', () => {
+    successPopup.classList.add("show");
+    setTimeout(() => {
+      successPopup.classList.remove("show");
+      overlayContainer.style.display = "none";
+      window.location.href = "newindex.html"; // redirect page
+    }, 2000);
+  });
+
+  // ✅ Signup Success
+  signupBtn.addEventListener('click', () => {
+    signupPopup.classList.add("show");
+    setTimeout(() => {
+      signupPopup.classList.remove("show");
+      signupOverlay.style.display = "none";
+      overlayContainer.style.display = "flex";
+    }, 2000);
+  });
+</script>
+
+
+
+    <nav>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destination.html">Destinations</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="Hero">
+    <div class="Hero-content">
+      <h1>Explore the World</h1>
+      <h2>Your Way</h2>
+      <p>Find unforgettable trips, adventures, and escapes around the globe.</p>
+      <div class="Hero-buttons">
+        <a href="destination.html">
+        <button class="plan-btn">Plan Your Trip</button></a>
+        <a href="enquiry.html">
+        <button class="enquiry-btn">Enquiry <i class="fas fa-arrow-right"></i></button></a>
+      </div>
+    </div>
+  </section>
+  <br>
+  <section class="why-choose">
+  <h2>Why Choose Us</h2>
+
+  <div class="why-container">
+    <div class="why-card">
+      <img src="image/Photo_tourist_and_traveler_illustration_-removebg-preview 1.png" alt="Expert Guides">
+      <p>"Trusted by 1Million travellers"</p>
+    </div>
+
+    <div class="why-card">
+      <img src="image/763211ae-3d3a-4ec7-868b-6f802e06e186-removebg-preview 1.png" alt="Affordable Packages">
+      <p>"Best Price Guarantee"</p>
+    </div>
+
+    <div class="why-card">
+      <img src="image/5e264664-68d0-4f42-bc90-240b963023d7-removebg-preview 1.png" alt="24/7 Support">
+      <p>"Certified Traveel Experts"</p>
+    </div>
+
+    <div class="why-card">
+      <img src="image/Free_Vector__Flat_Design_Illustration_of_Customer_-removebg-preview 1.png" alt="Best Experience">
+      <p>"24/7 Customer Support"</p>
+    </div>
+  </div>
+</section>
+<section class="about-us">
+  <div class="about-overlay">
+    <div class="about-text">
+      <h2>----------------- About Us ---------------</h2>
+      <p>
+       At WanderWise, we belive that travel is more than just reaching a destiation --<br>
+       it's about experiencing the journey, creating lasting memories, and discovering<br>
+       new perspectives.
+      </p>
+      <p>
+        Founded by passionate explorers and travel experts, WanderWise was built to <br>
+        simplify the way you plan, book, and enjoy your trips. Whether you're dreaming<br>
+        of a serene beach retreat, an adrenaline-pumping adventure, or a culturally rich<br>
+        city escape, our platform connects you with handpicked experiences tailored to <br>
+        your interests.
+      </p>
+     
+    </div>
+  </div>
+</section>
+<br>
+
+<section class="popular-destinations" id="popularSection">
+  <h2>Popular Destinations</h2>
+
+  <div class="destinations-container" >
+
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 1.png" alt="Paris">
+      <h3>Paris</h3>
+    </div>
+
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_59_40 AM 1.png" alt="Bali">
+      <h3>Bali</h3>
+    </div>
+
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 2.png" alt="capetown">
+      <h3>Cape Town</h3>
+    </div>
+
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 3.png" alt="rome">
+      <h3>Rome</h3>
+    </div>
+
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 4.png" alt="california">
+      <h3>California</h3>
+    </div>
+
+  </div>
+</section>
+<script>
+  // Redirect when clicking anywhere on the section
+  document.getElementById("popularSection").addEventListener("click", function() {
+    window.location.href = "destination.html"; // ✅ change this to your page
+  });
+</script>
+<br>
+<section class="exclusive-packages">
+  <h2>Exclusive Packages</h2>
+
+  <div class="packages-container">
+
+    <div class="package-card">
+      <div class="image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 8.png" alt="Maldives">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Paris</h3>
+      <p class="duration">6 Days / 5 Nights</p>
+      <p class="price">$1200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+      <div class="image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_59_40 AM 13.png" alt="Paris">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Bali</h3>
+      <p class="duration">8 Days / 7 Nights</p>
+      <p class="price">$2200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+      <div class="image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 9.png" alt="Dubai">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Cape Town</h3>
+      <p class="duration">7 Days / 6 Nights</p>
+      <p class="price">$1800</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+      <div class="image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 33.png" alt="Tokyo">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Rome</h3>
+      <p class="duration">6 Days / 5 Nights</p>
+      <p class="price">$1200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+  </div>
+</section>
+<script>
+  // Select all heart icons
+  const hearts = document.querySelectorAll(".image-container i");
+
+  // Load saved favorites from localStorage
+  const savedFavorites = JSON.parse(localStorage.getItem("favoritePackages")) || [];
+
+  // Restore saved heart states
+  hearts.forEach((heart, index) => {
+    if (savedFavorites.includes(index)) {
+      heart.classList.add("active");
+    }
+
+    // Toggle active state on click
+    heart.addEventListener("click", () => {
+      heart.classList.toggle("active");
+
+      if (heart.classList.contains("active")) {
+        // Add to favorites
+        savedFavorites.push(index);
+      } else {
+        // Remove from favorites
+        const i = savedFavorites.indexOf(index);
+        if (i > -1) savedFavorites.splice(i, 1);
+      }
+
+      // Save to localStorage
+      localStorage.setItem("favoritePackages", JSON.stringify(savedFavorites));
+    });
+  });
+</script>
+<br>
+<section class="clients">
+  <h2>What Say Our Clients</h2>
+  <div class="clients-container">
+
+    <div class="client-card">
+      <div class="client-left">
+       <img src="image/Photo by Olena Sergienko.png" alt="Client 1">
+        <h3>Emily R.</h3>
+      </div>
+      <div class="client-right">
+        <p>
+          THis travel agency made our vacation
+          unforgettable! Excellent service and a 
+          fantastic itinerary. Highly recommend
+        </p>
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="client-card">
+      <div class="client-left">
+        <img src="image/Photo by Justin Chen.png" alt="Client 2">
+        <h3>David W.</h3>
+      </div>
+      <div class="client-right">
+        <p>
+          This travel agency made our <br>
+          vacation unforgettable! Excellent<br>
+          service
+        </p>
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="client-card">
+      <div class="client-left">
+        <img src="image/Photo by Jim Flores.png" alt="Client 3">
+        <h3>Andreya S.</h3>
+      </div>
+      <div class="client-right">
+        <p>
+            This travel agency made our <br>
+          vacation unforgettable!<br>
+           Excellent service
+        </p>
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo Section -->
+    <div class="footer-section logo-section">
+      <img src="image/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="Wanderwise Logo" class="footer-logo">
+      <h2>Wanderwise</h2>
+    </div>
+
+    <!-- About Section -->
+    <div class="footer-section">
+      <h3>About Us</h3>
+      <ul>
+        <li><a href="#">Who We Are</a></li>
+        <li><a href="#">Our Mission</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Success</a></li>
+        <li><a href="#">Vacations</a></li>
+      </ul>
+    </div>
+
+    <!-- Quick Links Section -->
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Browse</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+
+    <!-- Explore Section -->
+    <div class="footer-section">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#">Adventure</a></li>
+        <li><a href="#">Beach</a></li>
+        <li><a href="#">City Tours</a></li>
+        <li><a href="#">Family</a></li>
+        <li><a href="#">Mountains</a></li>
+      </ul>
+    </div>
+
+    <!-- Resources Section (NEW 5th Column) -->
+    <div class="footer-section">
+      <h3>Contact & Social</h3>
+      <p>123 Saik Street, Chennai, TN</p>
+      <p>+91-7867980-688</p>
+      <p>Wan@wanderwisetravel.com</p>
+      </ul>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="footer-section contact-section">
+     
+      <div class="contact-img">
+        <img src="image/unsplash_2Zi8szsbMK0.png" alt="Family travel photo">
+      </div>
+      <div class="social">
+        <p>Follow Us On :</p>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#"><i class="fa-brands fa-google"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 wanderwisevacation. All rights reserved.</p>
+    <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+  </div>
+</footer>
+

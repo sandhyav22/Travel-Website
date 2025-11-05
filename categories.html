@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs</title>
+      <!-- Google Font: Open Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for search icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 5%;
+  background: #fff;
+}
+
+/* Logo Section */
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-section img {
+  width: 60px;
+  height: auto;
+}
+.brand {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+/* Search Bar */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: red;
+  border-radius: 50px;
+  padding: 5px 15px;
+  flex: 1;
+  max-width: 600px;
+  margin: 0 30px;
+}
+.search-bar input {
+  border: none;
+  outline: none;
+  flex: 1;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+}
+.search-bar button {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Icons Section */
+.icon-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.icon-section i {
+  font-size: 20px;
+  color: #000;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.icon-section i:hover {
+  color: red;
+}
+.profile-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Nav Links */
+nav {
+  background: #fff;
+}
+.nav-links {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 10px 0;
+  gap: 40px;
+}
+.nav-links li a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+/* Mobile Responsive */
+.menu-toggle {
+  display: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .search-bar {
+    display: none;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .nav-links {
+    flex-direction: column;
+    background: #fff;
+    position: absolute;
+    top: 70px;
+    left: -100%;
+    width: 100%;
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+  .nav-links.active {
+    left: 0;
+  }
+  .nav-links li {
+    margin: 15px 0;
+  }
+}
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #000;
+}
+
+/* underline with dots at both ends */
+.nav-links li a.active::before,
+.nav-links li a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  background-color: #000;
+  border-radius: 50%;
+}
+
+.nav-links li a.active::before {
+  left: 0;
+}
+
+.nav-links li a.active::after {
+  right: 0;
+}
+
+.nav-links li a.active span {
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #000;
+}
+
+.main-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Filter Sidebar */
+.filter-section {
+  width: 25%;
+  background: red;
+  color: white;
+  padding: 20px;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+.filter-section h2 {
+  margin-bottom: 20px;
+}
+
+.filter-group {
+  margin-bottom: 20px;
+}
+
+.filter-group h3 {
+  margin-bottom: 10px;
+}
+
+.filter-group input[type="text"],
+.filter-group input[type="date"] {
+  width: 100%;
+  padding: 6px;
+  border-radius: 5px;
+  border: none;
+  margin: 5px 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.submit-btn {
+  width: 100%;
+  background: white;
+  color: red;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.destination-section {
+  text-align: center;
+  padding: 50px 20px;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.destination-section h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+.destination-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.destination-card {
+  background: #F31B03;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: 260px;
+  text-align: left;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.destination-card:hover {
+  transform: translateY(-5px);
+}
+
+
+.Image-container {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  width: 250px;
+  margin-top: -20px;
+  margin-left: -20px;
+}
+
+.Image-container img {
+  width: 250px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  
+}
+.Image-container i {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #F31B03;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 6px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 18px;
+  border: 1px solid white;
+}
+
+.Image-container i.active {
+  color: white;
+  background: rgba(255, 255, 255, 0.8);
+  transform: scale(1.2);
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+}
+
+.Image-container i:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+
+
+.destination-card h3 {
+ font-size: 14px;
+  color: white;
+  font-weight: 600;
+   text-align: left;
+  margin-left: 15px;
+}
+ .destination-card.duration {
+  font-size: 15px;
+  color: white;
+  text-align: left;
+  margin-left: -35px;
+}
+.destination-card.price {
+  color: yellow;
+  font-weight: bold;
+  text-align: left;
+   text-align: left;
+  margin-left: -35px;
+}
+
+.book-btn {
+  background: white;
+  color: black;
+  border: none;
+  padding: 10px 0;
+  width: 100%;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background 0.3s;
+}
+
+.book-btn:hover {
+  background: darkred;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .destination-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+.destination-row {
+  display: flex;
+  gap: 10px;
+}
+
+.destination-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.destination-field input {
+  width: 100%;
+  padding: 6px;
+  border-radius: 5px;
+  border: none;
+}
+.date-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.date-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.date-field input {
+  width: 100%;
+  padding: 6px;
+  border-radius: 5px;
+  border: none;
+}
+
+.filter-group input[type="radio"],input[type="checkbox"] {
+  accent-color: red;      /* Optional: custom color */
+  margin-left: 0;
+  width: 18px;
+  height: 18px;
+}
+  </style>
+</head>
+<body>
+    <header>
+  <div class="navbar">
+    <!-- Logo -->
+    <div class="logo-section">
+      <img src="image/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="Logo">
+      <span class="brand">Wanderwise</span>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" placeholder="Search Destinations">
+      <a href="destination.html">
+      <button><i class="fas fa-search"></i></button></a>
+    </div>
+
+    <!-- Icons Section -->
+    <!-- Icons Section -->
+    <div class="icon-section">
+      <img src="image/Photo by Joey Nicotra.png" alt="Profile" class="profile-pic" id="profilePic">
+      <!-- Popup Menu -->
+<div class="popup-menu" id="popupMenu">
+    <h3>My Accounts</h3>
+    <a href="#">Personal Information</a>
+    <a href="#">My Booking</a>
+    <a href="#">Password Manager</a>
+    <a href="#">Logout</a>
+</div>
+
+<script>
+    const profilePic = document.getElementById('profilePic');
+    const popupMenu = document.getElementById('popupMenu');
+
+    // Toggle popup on click
+    profilePic.addEventListener('click', () => {
+        popupMenu.classList.toggle('show');
+    });
+
+    // Close popup when clicking outside
+    window.addEventListener('click', (e) => {
+        if (!profilePic.contains(e.target) && !popupMenu.contains(e.target)) {
+            popupMenu.classList.remove('show');
+        }
+    });
+</script>
+
+      <a href="wishlist.html">
+  <i class="fa-solid fa-heart"></i>
+</a>
+ <a href="cart.html">
+      <i class="fa-solid fa-cart-shopping"></i>
+ </a>
+      <i class="fa-solid fa-bell"></i>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+  </div>
+
+  <!-- Navigation Links -->
+  <nav>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="newindex.html">Home</a></li>
+      <li><a href="destination.html">Destinations</a></li>
+      <li><a href="categories.html" class="active">Categories<span></span></a></li>
+      <li><a href="packages.html" >Packages</a></li>
+      <li><a href="blogs.html">Blogs</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <div class="main-container">
+
+    <!-- Filter Sidebar -->
+    <aside class="filter-section">
+      <h2>Filter Section</h2>
+
+      <div class="filter-group">
+        <label>Price Range</label>
+        <input type="range" min="10000" max="200000" value="10000">
+        <div class="range-labels">
+          <span>10,000</span>
+          <span>2,00,000</span>
+        </div>
+      </div>
+
+    <div class="filter-group">
+  <h3>Destination</h3>
+  <div class="destination-row">
+    <div class="destination-field">
+      <label>Country</label>
+      <input type="text" placeholder="Enter country">
+    </div>
+    <div class="destination-field">
+      <label>City</label>
+      <input type="text" placeholder="Enter city">
+    </div>
+  </div>
+</div>
+
+<div class="filter-group date-row">
+  <div class="date-field">
+    <label>From</label>
+    <input type="date">
+  </div>
+  <div class="date-field">
+    <label>To</label>
+    <input type="date">
+  </div>
+</div>
+
+<div class="filter-group ">
+  <h3>Trip Type</h3>
+  <label><input type="checkbox"> Beach holiday</label>
+  <label><input type="checkbox"> Adventure holiday</label>
+  <label><input type="checkbox"> Honeymoon holiday</label>
+  <label><input type="checkbox"> Family Vacation Trip</label>
+  <label><input type="checkbox"> Cultural Trip holiday</label>
+  <label><input type="checkbox"> Budget Travel</label>
+</div>
+
+     <div class="filter-group">
+  <h3>Accommodation Type</h3>
+  <label><input type="radio" name="stay"> Hotel</label>
+  <label><input type="radio" name="stay"> Resort</label>
+  <label><input type="radio" name="stay"> Villa</label>
+  <label><input type="radio" name="stay"> Hostel</label>
+  <label><input type="radio" name="stay"> Cruise</label>
+</div>
+
+<div class="filter-group">
+  <h3>Departure City</h3>
+  <label><input type="radio" name="city"> Mumbai</label>
+  <label><input type="radio" name="city"> Delhi</label>
+  <label><input type="radio" name="city"> Bangalore</label>
+  <label><input type="radio" name="city"> Chennai</label>
+  <label><input type="radio" name="city"> Kolkata</label>
+</div>
+
+<div class="filter-group">
+  <h3>Special Offer</h3>
+  <label><input type="radio" name="offer"> Discount</label>
+  <label><input type="radio" name="offer"> Last minute-deals</label>
+  <label><input type="radio" name="offer"> All-inclusive</label>
+</div>
+
+<div class="filter-group">
+  <h3>Suitable for</h3>
+  <label><input type="radio" name="suit"> Solo</label>
+  <label><input type="radio" name="suit"> Couple</label>
+  <label><input type="radio" name="suit"> Family</label>
+</div>
+
+<div class="filter-group">
+  <h3>Ratings</h3>
+  <label><input type="radio" name="rating"> 5 star</label>
+  <label><input type="radio" name="rating"> 4 star & Above</label>
+</div>
+
+      <button class="submit-btn" onclick="window.location.href='family.html'">Submit</button>
+    </aside>
+
+    <!-- Destination Cards Section -->
+  <section class="destination-section">
+      <div class="destination-container">
+     <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 8.png" alt="Maldives">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Paris</h3>
+      <p class="duration">6 Days / 5 Nights</p>
+      <p class="price">$1200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_59_40 AM 13.png" alt="Paris">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Bali</h3>
+      <p class="duration">8 Days / 7 Nights</p>
+      <p class="price">$2200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+
+    <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 9.png" alt="Dubai">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Cape Town</h3>
+      <p class="duration">7 Days / 6 Nights</p>
+      <p class="price">$1800</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+    
+</div>
+
+<br><br>
+
+<div class="destination-container">
+     <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 21.png" alt="Mangoliya">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Mangoliya</h3>
+      <p class="duration">6 Days / 5 Nights</p>
+      <p class="price">$1200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_59_40 AM 5.png" alt="Megalaya">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Megalaya</h3>
+      <p class="duration">8 Days / 7 Nights</p>
+      <p class="price">$2200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+
+    <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 35.png" alt="Megalaya">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Megalaya</h3>
+      <p class="duration">8 Days / 7 Nights</p>
+      <p class="price">$2200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+    
+</div>
+
+
+<br><br>
+
+<div class="destination-container">
+     <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 23.png" alt="Antartica Sea">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Antartica Sea</h3>
+      <p class="duration">6 Days / 5 Nights</p>
+      <p class="price">$1200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_59_40 AM 6.png" alt="Salicioni">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Salicioni</h3>
+      <p class="duration">8 Days / 7 Nights</p>
+      <p class="price">$2200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+
+    <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 24.png" alt="Swedon">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Swedon</h3>
+      <p class="duration">7 Days / 6 Nights</p>
+      <p class="price">$1800</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>   
+</div>
+
+<br><br>
+
+<div class="destination-container">
+     <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 25.png" alt="Kkumta">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Kkumta</h3>
+      <p class="duration">6 Days / 5 Nights</p>
+      <p class="price">$1200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_59_40 AM 7.png" alt="Nikasi">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Nikasi</h3>
+      <p class="duration">8 Days / 7 Nights</p>
+      <p class="price">$2200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+
+    <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 26.png" alt="Sihsa Town">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Sihsa Town</h3>
+      <p class="duration">7 Days / 6 Nights</p>
+      <p class="price">$1800</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>   
+</div>
+
+
+
+<br><br>
+
+<div class="destination-container">
+     <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 27.png" alt="Egypto">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Egypto</h3>
+      <p class="duration">6 Days / 5 Nights</p>
+      <p class="price">$1200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_59_40 AM 8.png" alt="Narackp">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Narackp</h3>
+      <p class="duration">8 Days / 7 Nights</p>
+      <p class="price">$2200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+
+    <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 28.png" alt="Edaptokan">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Edaptokan</h3>
+      <p class="duration">7 Days / 6 Nights</p>
+      <p class="price">$1800</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>   
+</div>
+
+<br><br>
+
+<div class="destination-container">
+     <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 29.png" alt="Purtaguese">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Purtaguese</h3>
+      <p class="duration">6 Days / 5 Nights</p>
+      <p class="price">$1200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+    <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_59_40 AM 9.png" alt="Sigman">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Sigman</h3>
+      <p class="duration">8 Days / 7 Nights</p>
+      <p class="price">$2200</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>
+
+
+    <div class="package-card">
+      <div class="Image-container">
+        <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 30.png" alt="Throne Canava">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <h3>Throne Canava</h3>
+      <p class="duration">7 Days / 6 Nights</p>
+      <p class="price">$1800</p>
+      <button class="book-btn" onclick="window.location.href='payment.html'">Book Now</button>
+    </div>   
+</div>
+  </section>  
+
+<script>
+  // Select all heart icons
+  const hearts = document.querySelectorAll(".Image-container i");
+
+  // Load saved favorites from localStorage
+  const savedFavorites = JSON.parse(localStorage.getItem("favoritePackages")) || [];
+
+  // Restore saved heart states
+  hearts.forEach((heart, index) => {
+    if (savedFavorites.includes(index)) {
+      heart.classList.add("active");
+    }
+
+    // Toggle active state on click
+    heart.addEventListener("click", () => {
+      heart.classList.toggle("active");
+
+      if (heart.classList.contains("active")) {
+        // Add to favorites
+        savedFavorites.push(index);
+      } else {
+        // Remove from favorites
+        const i = savedFavorites.indexOf(index);
+        if (i > -1) savedFavorites.splice(i, 1);
+      }
+
+      // Save to localStorage
+      localStorage.setItem("favoritePackages", JSON.stringify(savedFavorites));
+    });
+  });
+</script>
+
+  <br>
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo Section -->
+    <div class="footer-section logo-section">
+      <img src="image/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="Wanderwise Logo" class="footer-logo">
+      <h2 style="color: white;">Wanderwise</h2>
+    </div>
+
+    <!-- About Section -->
+    <div class="footer-section">
+      <h3>About Us</h3>
+      <ul>
+        <li><a href="#">Who We Are</a></li>
+        <li><a href="#">Our Mission</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Success</a></li>
+        <li><a href="#">Vacations</a></li>
+      </ul>
+    </div>
+
+    <!-- Quick Links Section -->
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Browse</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+
+    <!-- Explore Section -->
+    <div class="footer-section">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#">Adventure</a></li>
+        <li><a href="#">Beach</a></li>
+        <li><a href="#">City Tours</a></li>
+        <li><a href="#">Family</a></li>
+        <li><a href="#">Mountains</a></li>
+      </ul>
+    </div>
+
+    <!-- Resources Section (NEW 5th Column) -->
+    <div class="footer-section">
+      <h3>Contact & Social</h3>
+      <p>123 Saik Street, Chennai, TN</p>
+      <p>+91-7867980-688</p>
+      <p>Wan@wanderwisetravel.com</p>
+      </ul>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="footer-section contact-section">
+     
+      <div class="contact-img">
+        <img src="image/unsplash_2Zi8szsbMK0.png" alt="Family travel photo">
+      </div>
+      <div class="social">
+        <p>Follow Us On :</p>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#"><i class="fa-brands fa-google"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 wanderwisevacation. All rights reserved.</p>
+    <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>

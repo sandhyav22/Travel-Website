@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations</title>
+      <!-- Google Font: Open Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for search icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 5%;
+  background: #fff;
+}
+
+/* Logo Section */
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-section img {
+  width: 60px;
+  height: auto;
+}
+.brand {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+/* Search Bar */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: red;
+  border-radius: 50px;
+  padding: 5px 15px;
+  flex: 1;
+  max-width: 600px;
+  margin: 0 30px;
+}
+.search-bar input {
+  border: none;
+  outline: none;
+  flex: 1;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+}
+.search-bar button {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Icons Section */
+.icon-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.icon-section i {
+  font-size: 20px;
+  color: #000;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.icon-section i:hover {
+  color: red;
+}
+.profile-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Nav Links */
+nav {
+  background: #fff;
+}
+.nav-links {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 10px 0;
+  gap: 40px;
+}
+.nav-links li a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+/* Mobile Responsive */
+.menu-toggle {
+  display: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .search-bar {
+    display: none;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .nav-links {
+    flex-direction: column;
+    background: #fff;
+    position: absolute;
+    top: 70px;
+    left: -100%;
+    width: 100%;
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+  .nav-links.active {
+    left: 0;
+  }
+  .nav-links li {
+    margin: 15px 0;
+  }
+}
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #000;
+}
+
+/* underline with dots at both ends */
+.nav-links li a.active::before,
+.nav-links li a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  background-color: #000;
+  border-radius: 50%;
+}
+
+.nav-links li a.active::before {
+  left: 0;
+}
+
+.nav-links li a.active::after {
+  right: 0;
+}
+
+.nav-links li a.active span {
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #000;
+}
+
+
+
+.destinations {
+  text-align: center;
+  padding: 50px 5%;
+  background-color: #f5f7f8;
+}
+
+.destinations h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.destination-flex {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.destination-card {
+  background-color: red;
+  color: white;
+  border-radius: 15px;
+  width: 290px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+  overflow: hidden;
+  gap: 10px;
+}
+
+.destination-card:hover {
+  transform: translateY(-5px);
+}
+
+.destination-card img {
+  width: 290px;
+  height: 160px;
+  border-radius: 15px;
+  margin-top: -30px;
+ 
+ 
+}
+
+.destination-card h3,
+.destination-card p {
+  text-align: left;
+}
+
+.destination-card h3 {
+  margin-right: 150px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.destination-card p {
+  padding: 0 15px 10px 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 500;
+}
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px 15px;
+}
+
+.btn-read {
+  background: white;
+  color: black;
+  border: none;
+  padding: 6px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.btn-read:hover {
+  background: #ddd;
+}
+
+.btn-view {
+  color: yellow;
+  text-decoration: none;
+  font-weight: 600;
+  transition: text-decoration 0.3s;
+  margin-left: 15px;
+}
+
+
+
+/* Mobile Friendly */
+@media (max-width: 768px) {
+  .destination-flex {
+    flex-direction: column;
+    align-items: center;
+  }
+  .destination-card {
+    width: 90%;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+    <header>
+  <div class="navbar">
+    <!-- Logo -->
+    <div class="logo-section">
+      <img src="image/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="Logo">
+      <span class="brand">Wanderwise</span>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" placeholder="Search Destinations">
+       <a href="destination.html">
+      <button><i class="fas fa-search"></i></button></a>
+    </div>
+
+    <!-- Icons Section -->
+    <!-- Icons Section -->
+    <div class="icon-section">
+      <img src="image/Photo by Joey Nicotra.png" alt="Profile" class="profile-pic" id="profilePic">
+      <!-- Popup Menu -->
+<div class="popup-menu" id="popupMenu">
+    <h3>My Accounts</h3>
+    <a href="#">Personal Information</a>
+    <a href="#">My Booking</a>
+    <a href="#">Password Manager</a>
+    <a href="#">Logout</a>
+</div>
+
+<script>
+    const profilePic = document.getElementById('profilePic');
+    const popupMenu = document.getElementById('popupMenu');
+
+    // Toggle popup on click
+    profilePic.addEventListener('click', () => {
+        popupMenu.classList.toggle('show');
+    });
+
+    // Close popup when clicking outside
+    window.addEventListener('click', (e) => {
+        if (!profilePic.contains(e.target) && !popupMenu.contains(e.target)) {
+            popupMenu.classList.remove('show');
+        }
+    });
+</script>
+
+      <a href="wishlist.html">
+  <i class="fa-solid fa-heart"></i>
+</a>
+ <a href="cart.html">
+      <i class="fa-solid fa-cart-shopping"></i>
+ </a>
+      <i class="fa-solid fa-bell"></i>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+  </div>
+
+  <!-- Navigation Links -->
+  <nav>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="newindex.html">Home</a></li>
+      <li><a href="destination.html" class="active">Destinations<span></span></a></li>
+      <li><a href="categories.html">Categories</a></li>
+      <li><a href="packages.html" >Packages</a></li>
+      <li><a href="blogs.html">Blogs</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero-section2">
+  <div class="hero-overlay2">
+    <div class="hero-content2">
+      <h1>Destination your way</h1>
+      <h3>in the world</h3>
+     
+    </div>
+  </div>
+</section>
+
+
+<section class="destinations"  id="popularSection">
+ 
+  <div class="destination-flex">
+    
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 8.png" alt="Paris">
+      <h3>Paris</h3>
+      <p>
+        Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower
+        and Notre-Dame, or sip espresso at a charming Parisian café
+      </p>
+      <div class="btn-group">
+        <button class="btn-read">Read more</button>
+        <a href="#" class="btn-view">View Details</a>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_59_40 AM 3.png" alt="Bali">
+      <h3>Bali</h3>
+      <p>
+        Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower
+        and Notre-Dame, or sip espresso at a charming Parisian café
+      </p>
+      <div class="btn-group">
+        <button class="btn-read">Read more</button>
+        <a href="#" class="btn-view">View Details</a>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 9.png" alt="Cape Town">
+      <h3>Cape Town</h3>
+      <p>
+        Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower
+        and Notre-Dame, or sip espresso at a charming Parisian café
+      </p>
+      <div class="btn-group">
+        <button class="btn-read">Read more</button>
+        <a href="#" class="btn-view">View Details</a>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 10.png" alt="Rome">
+      <h3>Rome</h3>
+      <p>
+        Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower
+        and Notre-Dame, or sip espresso at a charming Parisian café
+      </p>
+      <div class="btn-group">
+        <button class="btn-read">Read more</button>
+        <a href="#" class="btn-view">View Details</a>
+      </div>
+    </div>
+
+  </div>
+<br><br>
+<script>
+  // Redirect when clicking anywhere on the section
+  document.getElementById("popularSection").addEventListener("click", function() {
+    window.location.href = "vacation.html"; // ✅ change this to your page
+  });
+</script>
+   <div class="destination-flex">
+    
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 11.png" alt="CA">
+      <h3>California</h3>
+      <p>
+        Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower
+        and Notre-Dame, or sip espresso at a charming Parisian café
+      </p>
+      <div class="btn-group">
+        <button class="btn-read">Read more</button>
+        <a href="#" class="btn-view">View Details</a>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 12.png" alt="indo">
+      <h3>Indonesia</h3>
+      <p>
+        Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower
+        and Notre-Dame, or sip espresso at a charming Parisian café
+      </p>
+      <div class="btn-group">
+        <button class="btn-read">Read more</button>
+        <a href="#" class="btn-view">View Details</a>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 13.png" alt="Switerland">
+      <h3>Switerland</h3>
+      <p>
+        Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower
+        and Notre-Dame, or sip espresso at a charming Parisian café
+      </p>
+      <div class="btn-group">
+        <button class="btn-read">Read more</button>
+        <a href="#" class="btn-view">View Details</a>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 14.png" alt="Maldives">
+      <h3>Maldives</h3>
+      <p>
+        Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower
+        and Notre-Dame, or sip espresso at a charming Parisian café
+      </p>
+      <div class="btn-group">
+        <button class="btn-read">Read more</button>
+        <a href="#" class="btn-view">View Details</a>
+      </div>
+    </div>
+
+  </div>
+
+  <br>
+   <div class="destination-flex">
+    
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 15.png" alt="Mangoliya">
+      <h3>Mangoliya</h3>
+      <p>
+        Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower
+        and Notre-Dame, or sip espresso at a charming Parisian café
+      </p>
+      <div class="btn-group">
+        <button class="btn-read">Read more</button>
+        <a href="#" class="btn-view">View Details</a>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 16.png" alt="Megalaya">
+      <h3>Megalaya</h3>
+      <p>
+        Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower
+        and Notre-Dame, or sip espresso at a charming Parisian café
+      </p>
+      <div class="btn-group">
+        <button class="btn-read">Read more</button>
+        <a href="#" class="btn-view">View Details</a>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 17.png" alt="Tokyo">
+      <h3>Tokyo</h3>
+      <p>
+        Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower
+        and Notre-Dame, or sip espresso at a charming Parisian café
+      </p>
+      <div class="btn-group">
+        <button class="btn-read">Read more</button>
+        <a href="#" class="btn-view">View Details</a>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="image/ChatGPT Image Aug 1, 2025, 10_44_57 AM 18.png" alt="Dubai">
+      <h3>Dubai</h3>
+      <p>
+        Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower
+        and Notre-Dame, or sip espresso at a charming Parisian café
+      </p>
+      <div class="btn-group">
+        <button class="btn-read">Read more</button>
+        <a href="#" class="btn-view">View Details</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+<br>
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo Section -->
+    <div class="footer-section logo-section">
+      <img src="image/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="Wanderwise Logo" class="footer-logo">
+      <h2 style="color: white;">Wanderwise</h2>
+    </div>
+
+    <!-- About Section -->
+    <div class="footer-section">
+      <h3>About Us</h3>
+      <ul>
+        <li><a href="#">Who We Are</a></li>
+        <li><a href="#">Our Mission</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Success</a></li>
+        <li><a href="#">Vacations</a></li>
+      </ul>
+    </div>
+
+    <!-- Quick Links Section -->
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Browse</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+
+    <!-- Explore Section -->
+    <div class="footer-section">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#">Adventure</a></li>
+        <li><a href="#">Beach</a></li>
+        <li><a href="#">City Tours</a></li>
+        <li><a href="#">Family</a></li>
+        <li><a href="#">Mountains</a></li>
+      </ul>
+    </div>
+
+    <!-- Resources Section (NEW 5th Column) -->
+    <div class="footer-section">
+      <h3>Contact & Social</h3>
+      <p>123 Saik Street, Chennai, TN</p>
+      <p>+91-7867980-688</p>
+      <p>Wan@wanderwisetravel.com</p>
+      </ul>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="footer-section contact-section">
+     
+      <div class="contact-img">
+        <img src="image/unsplash_2Zi8szsbMK0.png" alt="Family travel photo">
+      </div>
+      <div class="social">
+        <p>Follow Us On :</p>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#"><i class="fa-brands fa-google"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 wanderwisevacation. All rights reserved.</p>
+    <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
